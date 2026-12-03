@@ -1,4 +1,5 @@
 use super::Day;
+use phf::{Map, phf_map};
 use std::collections::HashMap;
 
 pub fn preprocess(input: &str) -> Box<dyn Day> {
@@ -30,11 +31,11 @@ impl Day for Day2 {
 		});
 
 		let mut waypoint = 'r';
-		let mut distance = command_counts[&'r'] * 6;
+		let mut distance = command_counts[&'r'] * COMMANDS.len() as i32;
 		for command in ['v', 'b', 'g', 'y', 'o'] {
 			if command_counts.contains_key(&command) {
 				distance += calc_distance(waypoint, command);
-				distance += (command_counts[&command] - 1) * 6;
+				distance += (command_counts[&command] - 1) * COMMANDS.len() as i32;
 				waypoint = command;
 			}
 		}
@@ -43,21 +44,22 @@ impl Day for Day2 {
 	}
 }
 
-fn command_index(command: char) -> i32 {
-	match command {
-		'r' => 0,
-		'o' => 1,
-		'y' => 2,
-		'g' => 3,
-		'b' => 4,
-		'v' => 5,
-		_ => panic!("Unknown command"),
-	}
-}
+static COMMANDS: Map<char, i32> = phf_map! {
+	'r' => 0,
+	'o' => 1,
+	'y' => 2,
+	'g' => 3,
+	'b' => 4,
+	'v' => 5,
+};
 
 fn calc_distance(from: char, to: char) -> i32 {
-	let from_index = command_index(from);
-	let to_index = command_index(to);
+	let from_index = COMMANDS[&from];
+	let to_index = COMMANDS[&to];
 	let distance = to_index - from_index;
-	if to_index > from_index { distance } else { distance + 6 }
+	if to_index > from_index {
+		distance
+	} else {
+		distance + COMMANDS.len() as i32
+	}
 }
