@@ -1,5 +1,5 @@
 use super::Day;
-use phf::{Map, phf_map};
+use phf::{OrderedSet, phf_ordered_set};
 use std::collections::HashMap;
 
 pub fn preprocess(input: &str) -> Box<dyn Day> {
@@ -21,7 +21,7 @@ impl Day for Day2 {
 			waypoint = command;
 		}
 
-		distance
+		distance as i32
 	}
 
 	fn part2(&self) -> i32 {
@@ -31,35 +31,27 @@ impl Day for Day2 {
 		});
 
 		let mut waypoint = 'r';
-		let mut distance = command_counts[&'r'] * COMMANDS.len() as i32;
+		let mut distance = command_counts[&'r'] * COMMANDS.len();
 		for command in ['v', 'b', 'g', 'y', 'o'] {
 			if command_counts.contains_key(&command) {
 				distance += calc_distance(waypoint, command);
-				distance += (command_counts[&command] - 1) * COMMANDS.len() as i32;
+				distance += (command_counts[&command] - 1) * COMMANDS.len();
 				waypoint = command;
 			}
 		}
 
-		distance
+		distance as i32
 	}
 }
 
-static COMMANDS: Map<char, i32> = phf_map! {
-	'r' => 0,
-	'o' => 1,
-	'y' => 2,
-	'g' => 3,
-	'b' => 4,
-	'v' => 5,
-};
+static COMMANDS: OrderedSet<char> = phf_ordered_set! { 'r', 'o', 'y', 'g', 'b', 'v' };
 
-fn calc_distance(from: char, to: char) -> i32 {
-	let from_index = COMMANDS[&from];
-	let to_index = COMMANDS[&to];
-	let distance = to_index - from_index;
+fn calc_distance(from: char, to: char) -> usize {
+	let from_index = COMMANDS.get_index(&from).unwrap();
+	let to_index = COMMANDS.get_index(&to).unwrap();
 	if to_index > from_index {
-		distance
+		to_index - from_index
 	} else {
-		distance + COMMANDS.len() as i32
+		to_index + COMMANDS.len() - from_index
 	}
 }
