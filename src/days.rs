@@ -1,6 +1,7 @@
 mod day1;
 mod day2;
 mod day3;
+mod day4;
 
 use console::style;
 use humanize_duration::{Truncate, prelude::DurationExt};
@@ -18,10 +19,11 @@ pub trait Day {
 }
 
 lazy_static! {
-	static ref DAYS: Vec<fn(&str) -> Box<dyn Day>> = vec![day1::preprocess, day2::preprocess, day3::preprocess];
+	static ref DAYS: Vec<fn(String) -> Box<dyn Day>> =
+		vec![day1::preprocess, day2::preprocess, day3::preprocess, day4::preprocess];
 }
 
-pub fn run_day(day: usize, input: &str) {
+pub fn run_day(day: usize, input: String) {
 	let (day, elapsed) = using_timed_spinner("Pre-processing input...", || DAYS[day - 1](input));
 	println!(
 		"{} Input pre-processed (took {})",

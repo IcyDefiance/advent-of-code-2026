@@ -1,17 +1,11 @@
+use super::Day;
+use glam::{IVec2, ivec2};
 use std::cmp::min;
 
-use glam::{IVec2, ivec2};
-
-use super::Day;
-
-pub fn preprocess(input: &str) -> Box<dyn Day> {
+pub fn preprocess(input: String) -> Box<dyn Day> {
 	Box::new(Day3 {
 		size: ivec2(input.lines().next().unwrap().len() as i32, input.lines().count() as i32),
-		grid: input
-			.trim()
-			.lines()
-			.flat_map(|line| line.chars().map(|c| c == '#'))
-			.collect(),
+		grid: input.lines().flat_map(|line| line.chars().map(|c| c == '#')).collect(),
 	})
 }
 

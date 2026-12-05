@@ -2,10 +2,8 @@ use super::Day;
 use phf::{OrderedSet, phf_ordered_set};
 use std::collections::HashMap;
 
-pub fn preprocess(input: &str) -> Box<dyn Day> {
-	Box::new(Day2 {
-		input: input.trim().to_string(),
-	})
+pub fn preprocess(input: String) -> Box<dyn Day> {
+	Box::new(Day2 { input })
 }
 
 struct Day2 {
@@ -16,7 +14,7 @@ impl Day for Day2 {
 		let mut distance = 0;
 		let mut waypoint = 'r';
 
-		for command in self.input.chars() {
+		for command in self.input.trim().chars() {
 			distance += calc_distance(waypoint, command);
 			waypoint = command;
 		}
@@ -25,7 +23,7 @@ impl Day for Day2 {
 	}
 
 	fn part2(&self) -> i32 {
-		let command_counts = self.input.chars().fold(HashMap::new(), |mut acc, item| {
+		let command_counts = self.input.trim().chars().fold(HashMap::new(), |mut acc, item| {
 			*acc.entry(item).or_insert(0) += 1;
 			acc
 		});

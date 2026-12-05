@@ -2,7 +2,7 @@ use super::Day;
 use itertools::Itertools;
 use std::collections::HashMap;
 
-pub fn preprocess(input: &str) -> Box<dyn Day> {
+pub fn preprocess(input: String) -> Box<dyn Day> {
 	let numbers: Vec<_> = input.lines().map(|line| line.parse::<i32>().unwrap()).collect();
 
 	let sorted_numbers = numbers

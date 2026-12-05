@@ -20,7 +20,7 @@ async fn main() -> Result<()> {
 
 	let input = get_input(args.day).await?;
 
-	run_day(args.day, &input);
+	run_day(args.day, input);
 
 	Ok(())
 }
