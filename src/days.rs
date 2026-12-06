@@ -3,6 +3,7 @@ mod day2;
 mod day3;
 mod day4;
 mod day5;
+mod day6;
 
 use console::style;
 use humanize_duration::{Truncate, prelude::DurationExt};
@@ -15,8 +16,8 @@ use std::{
 use crate::progress::using_spinner;
 
 pub trait Day {
-	fn part1(&self) -> i32;
-	fn part2(&self) -> i32;
+	fn part1(&self) -> String;
+	fn part2(&self) -> String;
 }
 
 lazy_static! {
@@ -25,7 +26,8 @@ lazy_static! {
 		day2::preprocess,
 		day3::preprocess,
 		day4::preprocess,
-		day5::preprocess
+		day5::preprocess,
+		day6::preprocess,
 	];
 }
 

@@ -23,7 +23,7 @@ impl Day3 {
 	}
 }
 impl Day for Day3 {
-	fn part1(&self) -> i32 {
+	fn part1(&self) -> String {
 		let mut squares = 0;
 
 		for x in 0..self.size.x - 1 {
@@ -43,10 +43,10 @@ impl Day for Day3 {
 			}
 		}
 
-		squares
+		squares.to_string()
 	}
 
-	fn part2(&self) -> i32 {
+	fn part2(&self) -> String {
 		let mut squares = 0;
 
 		for x in 0..self.size.x - 1 {
@@ -54,9 +54,9 @@ impl Day for Day3 {
 				let max_offset1 = min(self.size.x - x, self.size.y - y);
 
 				for offset1 in 1..max_offset1 {
-					let max_offset2 = min(self.size.y - y - offset1, x);
+					let max_offset2 = min(self.size.y - 1 - y - offset1, x);
 
-					for offset2 in 0..max_offset2 {
+					for offset2 in 0..=max_offset2 {
 						let corner1 = ivec2(x, y);
 						let corner2 = corner1 + ivec2(offset1, offset2);
 						let corner3 = corner2 + ivec2(-offset2, offset1);
@@ -70,6 +70,6 @@ impl Day for Day3 {
 			}
 		}
 
-		squares
+		squares.to_string()
 	}
 }

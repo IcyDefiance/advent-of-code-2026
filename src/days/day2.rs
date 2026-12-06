@@ -10,7 +10,7 @@ struct Day2 {
 	input: String,
 }
 impl Day for Day2 {
-	fn part1(&self) -> i32 {
+	fn part1(&self) -> String {
 		let mut distance = 0;
 		let mut waypoint = 'r';
 
@@ -19,10 +19,10 @@ impl Day for Day2 {
 			waypoint = command;
 		}
 
-		distance as i32
+		distance.to_string()
 	}
 
-	fn part2(&self) -> i32 {
+	fn part2(&self) -> String {
 		let command_counts = self.input.trim().chars().fold(HashMap::new(), |mut acc, item| {
 			*acc.entry(item).or_insert(0) += 1;
 			acc
@@ -38,7 +38,7 @@ impl Day for Day2 {
 			}
 		}
 
-		distance as i32
+		distance.to_string()
 	}
 }
 

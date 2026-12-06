@@ -1,7 +1,6 @@
-use std::collections::HashSet;
-
 use super::Day;
 use chumsky::prelude::*;
+use std::collections::HashSet;
 
 pub fn preprocess(input: String) -> Box<dyn Day> {
 	Box::new(Day5 {
@@ -32,12 +31,12 @@ impl Day5 {
 	}
 }
 impl Day for Day5 {
-	fn part1(&self) -> i32 {
-		self.search(Some(3))
+	fn part1(&self) -> String {
+		self.search(Some(3)).to_string()
 	}
 
-	fn part2(&self) -> i32 {
-		self.search(None)
+	fn part2(&self) -> String {
+		self.search(None).to_string()
 	}
 }
 

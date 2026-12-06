@@ -1,5 +1,6 @@
 mod days;
 mod progress;
+mod util;
 
 use anyhow::Result;
 use clap::Parser;

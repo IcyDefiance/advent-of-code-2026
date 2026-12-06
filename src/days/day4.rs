@@ -8,20 +8,20 @@ struct Day4 {
 	input: String,
 }
 impl Day for Day4 {
-	fn part1(&self) -> i32 {
+	fn part1(&self) -> String {
 		let mut total = 0;
 
 		for line in self.input.lines() {
 			total += get_instrs_len(line);
 		}
 
-		total
+		total.to_string()
 	}
 
-	fn part2(&self) -> i32 {
+	fn part2(&self) -> String {
 		let barcode = self.input.replace("\n", "").replace("\r", "");
 
-		get_instrs_len(&barcode)
+		get_instrs_len(&barcode).to_string()
 	}
 }
 

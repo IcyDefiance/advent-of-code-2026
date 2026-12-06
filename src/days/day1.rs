@@ -23,11 +23,11 @@ struct Day1 {
 	sorted_numbers: Vec<i32>,
 }
 impl Day for Day1 {
-	fn part1(&self) -> i32 {
-		self.sorted_numbers.iter().take(3).product()
+	fn part1(&self) -> String {
+		self.sorted_numbers.iter().take(3).product::<i32>().to_string()
 	}
 
-	fn part2(&self) -> i32 {
-		self.sorted_numbers.iter().rev().take(3).product()
+	fn part2(&self) -> String {
+		self.sorted_numbers.iter().rev().take(3).product::<i32>().to_string()
 	}
 }
