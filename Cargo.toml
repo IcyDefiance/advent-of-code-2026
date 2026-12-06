@@ -6,6 +6,7 @@ edition = "2024"
 [dependencies]
 anyhow = "1.0.105"
 chrono = "0.4.45"
+chumsky = "0.14.2"
 clap = { version = "4.6.10", features = ["derive"] }
 console = "0.16.6"
 glam = "0.34.3"

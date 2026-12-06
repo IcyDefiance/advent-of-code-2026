@@ -7,7 +7,6 @@ pub fn preprocess(input: String) -> Box<dyn Day> {
 struct Day4 {
 	input: String,
 }
-impl Day4 {}
 impl Day for Day4 {
 	fn part1(&self) -> i32 {
 		let mut total = 0;
